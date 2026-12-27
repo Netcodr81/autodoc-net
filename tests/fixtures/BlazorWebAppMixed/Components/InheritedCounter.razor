@@ -1,0 +1,14 @@
+@inject IJSRuntime JS
+
+<ActionButton Text="Inherited server counter" OnClick="Increment" />
+<p role="status">@count</p>
+
+@code {
+    private int count;
+
+    private async Task Increment()
+    {
+        count++;
+        await JS.InvokeVoidAsync("fixture.record", $"Inherited: {count}");
+    }
+}

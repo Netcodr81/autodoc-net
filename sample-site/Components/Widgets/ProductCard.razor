@@ -1,0 +1,22 @@
+<section class="product">
+    <h2>@Product.Name</h2>
+    <p>@Product.Description</p>
+    <p class="price">@Product.Price.ToString("C")</p>
+    <div>
+        <a href="@($"/products/{Product.Id}")">Details</a>
+        <button type="button" @onclick="Add">Add to cart</button>
+    </div>
+    <Badge Label="In stock" />
+</section>
+
+@code {
+    /// <summary>The product displayed by this card.</summary>
+    [Parameter, EditorRequired]
+    public Product Product { get; set; } = default!;
+
+    /// <summary>Notifies the parent when the product is selected.</summary>
+    [Parameter]
+    public EventCallback<Product> OnAdd { get; set; }
+
+    private Task Add() => OnAdd.InvokeAsync(Product);
+}

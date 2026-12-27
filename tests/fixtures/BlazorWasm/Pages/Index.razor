@@ -1,0 +1,21 @@
+@page "/"
+@inject GreetingService Greetings
+@inject FixtureMessage Messages
+@inject IJSRuntime JS
+
+<PageTitle>Standalone WebAssembly</PageTitle>
+<h1>@Greetings.Greet("WebAssembly")</h1>
+<p>@Messages.GetMessage()</p>
+<StatusBadge Label="Model" Value="Standalone WebAssembly" />
+<Counter OnCountChanged="CountChanged" />
+<p role="status">@status</p>
+
+@code {
+    private string status = "No clicks yet";
+
+    private async Task CountChanged(int count)
+    {
+        status = $"Count: {count}";
+        await JS.InvokeVoidAsync("fixture.record", status);
+    }
+}

@@ -1,0 +1,35 @@
+@page "/catalog"
+@rendermode InteractiveServer
+@inject IProductCatalog Products
+@inject CartState Cart
+@inject IJSRuntime JS
+
+<PageTitle>Catalog</PageTitle>
+<h1>Trail essentials</h1>
+<p>Browse deterministic sample data. No external service is required.</p>
+
+<label for="filter">Filter by name</label>
+<input id="filter" @bind="filter" @bind:event="oninput" />
+<p role="status">Cart: @Cart.Count item(s)</p>
+
+<div class="cards">
+    @foreach (var product in VisibleProducts)
+    {
+        <ProductCard Product="product" OnAdd="AddToCart" />
+    }
+</div>
+
+<p><a href="/counter">Try the counter</a></p>
+
+@code {
+    private string filter = "";
+
+    private IEnumerable<Product> VisibleProducts => Products.GetAll()
+        .Where(product => product.Name.Contains(filter, StringComparison.OrdinalIgnoreCase));
+
+    private async Task AddToCart(Product product)
+    {
+        Cart.Add(product);
+        await JS.InvokeVoidAsync("trailhead.notify", $"{product.Name} added to cart");
+    }
+}

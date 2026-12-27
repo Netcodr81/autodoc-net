@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>autodoc-net</ToolCommandName>
+    <PackageId>autodoc-net</PackageId>
+    <Version>0.1.2</Version>
+    <Description>Offline static documentation and diagrams for Blazor source projects.</Description>
+    <Authors>autodoc-net contributors</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AutodocNet.Core/AutodocNet.Core.csproj" />
+    <ProjectReference Include="../AutodocNet.Renderer/AutodocNet.Renderer.csproj" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

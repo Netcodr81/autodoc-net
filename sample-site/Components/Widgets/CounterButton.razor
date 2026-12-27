@@ -1,0 +1,13 @@
+<button type="button" @onclick="Notify">Add @Step</button>
+
+@code {
+    /// <summary>The amount to add when this button is clicked.</summary>
+    [Parameter]
+    public int Step { get; set; } = 1;
+
+    /// <summary>Notifies the parent with the selected increment.</summary>
+    [Parameter]
+    public EventCallback<int> OnChange { get; set; }
+
+    private Task Notify() => OnChange.InvokeAsync(Step);
+}

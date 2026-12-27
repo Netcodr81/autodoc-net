@@ -1,0 +1,8 @@
+@page "/"
+@inject FixtureMessage Messages
+
+<PageTitle>Interactive Auto</PageTitle>
+<h1>Interactive Auto fixture</h1>
+<p>@Messages.GetMessage()</p>
+<StatusBadge Label="Model" Value="Interactive Auto" />
+<NavLink href="/client">Open the auto client route</NavLink>

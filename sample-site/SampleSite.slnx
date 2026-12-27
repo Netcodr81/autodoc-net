@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SampleSite.csproj" />
+  <Project Path="Shared/SampleSite.Shared.csproj" />
+</Solution>

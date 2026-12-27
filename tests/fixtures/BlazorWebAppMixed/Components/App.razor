@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Mixed modes fixture</title>
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <aside>
+        <WasmIsland @rendermode="InteractiveWebAssembly" />
+        <AutoIsland @rendermode="InteractiveAuto" />
+        <NoPrerenderIsland @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
+    </aside>
+    <script src="fixture.js"></script>
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

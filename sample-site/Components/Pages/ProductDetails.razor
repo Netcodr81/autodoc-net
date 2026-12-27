@@ -1,0 +1,27 @@
+@page "/products/{id:int}"
+@rendermode InteractiveServer
+@inject IProductCatalog Products
+
+<PageTitle>Product details</PageTitle>
+@if (product is null)
+{
+    <h1>Product not found</h1>
+    <p>No product matches ID @Id.</p>
+}
+else
+{
+    <h1>@product.Name</h1>
+    <p>@product.Description</p>
+    <p class="price">@product.Price.ToString("C")</p>
+}
+<a href="/catalog">Back to catalog</a>
+
+@code {
+    private Product? product;
+
+    /// <summary>The product identifier from the route.</summary>
+    [Parameter]
+    public int Id { get; set; }
+
+    protected override void OnParametersSet() => product = Products.Find(Id);
+}

@@ -1,0 +1,8 @@
+@page "/"
+@inject FixtureMessage Messages
+
+<PageTitle>Static SSR</PageTitle>
+<h1>Static SSR fixture</h1>
+<p>@Messages.GetMessage()</p>
+<StatusBadge Label="Model" Value="Static SSR" />
+<p>All content is rendered on the server without interactive event handlers.</p>

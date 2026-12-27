@@ -1,0 +1,10 @@
+@rendermode InteractiveWebAssembly
+
+<p>WebAssembly boundary</p>
+<ActionButton Text="WebAssembly" OnClick="Increment" />
+<p>@count</p>
+
+@code {
+    private int count;
+    private void Increment() => count++;
+}

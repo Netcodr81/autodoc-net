@@ -1,0 +1,18 @@
+@page "/weather"
+@inject WeatherService Forecasts
+@inject IJSRuntime JS
+
+<h1>Weather</h1>
+<p>@Forecasts.GetForecast()</p>
+<ActionButton Text="Refresh weather" OnClick="Refresh" />
+<p role="status">@status</p>
+
+@code {
+    private string status = "Not refreshed";
+
+    private async Task Refresh()
+    {
+        status = Forecasts.GetForecast();
+        await JS.InvokeVoidAsync("weather.refresh", status);
+    }
+}

@@ -1,0 +1,10 @@
+@rendermode InteractiveAuto
+
+<p>Auto boundary</p>
+<ActionButton Text="Auto" OnClick="Increment" />
+<p>@count</p>
+
+@code {
+    private int count;
+    private void Increment() => count++;
+}

@@ -1,0 +1,15 @@
+:root { font-family: system-ui, sans-serif; color: #18332d; background: #f4f8f5; }
+body { margin: 0; }
+header, footer { padding: 1rem 2rem; background: #173f35; color: white; }
+header { display: flex; gap: 2rem; align-items: center; }
+header a { color: white; }
+nav { display: flex; gap: 1rem; }
+main { max-width: 65rem; min-height: 75vh; margin: auto; padding: 2rem; }
+a { color: #146650; }
+button { padding: .5rem 1rem; margin: .3rem; border: 0; border-radius: .3rem; background: #146650; color: white; cursor: pointer; }
+input { padding: .5rem; margin: .5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.cards section, .product { background: white; border: 1px solid #c9dcd2; padding: 1rem; border-radius: .6rem; }
+.badge { color: #146650; background: #dff2e9; border-radius: 1rem; padding: .2rem .6rem; }
+.brand { font-size: 1.4rem; font-weight: bold; }
+.price { font-weight: bold; }

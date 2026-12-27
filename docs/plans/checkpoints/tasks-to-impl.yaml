@@ -1,0 +1,45 @@
+metadata:
+  generated: "2026-12-27"
+  source_tasks: "docs/plans/plan.md#implementation-steps"
+summary:
+  total_tasks: 29
+  completed_tasks: 29
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+tasks:
+  - { task_id: T001, status: completed, plan_item: "1.1", files: ["autodoc-net.slnx", "Directory.Build.props", "Directory.Packages.props"] }
+  - { task_id: T002, status: completed, plan_item: "1.1", files: ["src/AutodocNet.Cli/AutodocNet.Cli.csproj", "src/AutodocNet.Cli/Program.cs"] }
+  - { task_id: T003, status: completed, plan_item: "1.1", files: ["src/AutodocNet.Core/AutodocNet.Core.csproj", "src/AutodocNet.Renderer/AutodocNet.Renderer.csproj", "tests/AutodocNet.Tests/AutodocNet.Tests.csproj"] }
+  - { task_id: T004, status: completed, plan_item: "1.1", files: [".github/workflows/ci.yml", ".gitignore"] }
+  - { task_id: T005, status: completed, plan_item: "1.2", files: ["src/AutodocNet.Cli/Options.cs", "src/AutodocNet.Cli/Configuration.cs"] }
+  - { task_id: T006, status: completed, plan_item: "1.2", files: ["src/AutodocNet.Core/Diagnostics.cs", "src/AutodocNet.Cli/Program.cs", "tests/AutodocNet.Tests/CliTests.cs"] }
+  - { task_id: T007, status: completed, plan_item: "2.1", files: ["src/AutodocNet.Core/ProjectDiscovery.cs"] }
+  - { task_id: T008, status: completed, plan_item: "2.1", files: ["src/AutodocNet.Core/DocumentationModel.cs", "src/AutodocNet.Core/SourceLocation.cs"] }
+  - { task_id: T009, status: completed, plan_item: "2.1", files: ["tests/AutodocNet.Tests/ProjectDiscoveryTests.cs"] }
+  - { task_id: T010, status: completed, plan_item: "2.2", files: ["src/AutodocNet.Core/RazorAnalyzer.cs", "src/AutodocNet.Core/ComponentAnalyzer.cs"] }
+  - { task_id: T011, status: completed, plan_item: "2.2", files: ["src/AutodocNet.Core/CSharpAnalyzer.cs", "src/AutodocNet.Core/DependencyAnalyzer.cs"] }
+  - { task_id: T012, status: completed, plan_item: "2.2", files: ["src/AutodocNet.Core/RenderModeAnalyzer.cs", "src/AutodocNet.Core/RouteAnalyzer.cs"] }
+  - { task_id: T013, status: completed, plan_item: "2.2", files: ["tests/AutodocNet.Tests/RazorAnalyzerTests.cs", "tests/AutodocNet.Tests/DependencyAnalyzerTests.cs", "tests/AutodocNet.Tests/RenderModeAnalyzerTests.cs"] }
+  - { task_id: T014, status: completed, plan_item: "3.1", files: ["src/AutodocNet.Renderer/Pages/ComponentPages.cs", "src/AutodocNet.Renderer/Pages/ServicePages.cs"] }
+  - { task_id: T015, status: completed, plan_item: "3.1", files: ["src/AutodocNet.Renderer/Pages/RoutePages.cs", "src/AutodocNet.Renderer/Pages/ProjectPages.cs"] }
+  - { task_id: T016, status: completed, plan_item: "3.2", files: ["src/AutodocNet.Core/GraphBuilder.cs"] }
+  - { task_id: T017, status: completed, plan_item: "3.2", files: ["src/AutodocNet.Renderer/Pages/GraphPages.cs", "src/AutodocNet.Renderer/assets/graph.js"] }
+  - { task_id: T018, status: completed, plan_item: "3.2", files: ["tests/AutodocNet.Tests/GraphTests.cs", "tests/AutodocNet.Browser/GraphBrowserTests.cs"] }
+  - { task_id: T019, status: completed, plan_item: "3.3", files: ["src/AutodocNet.Renderer/SiteGenerator.cs", "src/AutodocNet.Renderer/Pages/IndexPages.cs", "src/AutodocNet.Renderer/assets/site.css"] }
+  - { task_id: T020, status: completed, plan_item: "3.3", files: ["src/AutodocNet.Renderer/MarkdownRenderer.cs", "src/AutodocNet.Renderer/assets/search.js"] }
+  - { task_id: T021, status: completed, plan_item: "3.3", files: ["tests/AutodocNet.Tests/SiteTests.cs"] }
+  - { task_id: T022, status: completed, plan_item: "4.1", files: ["tests/fixtures/BlazorServer/BlazorServer.csproj", "tests/fixtures/BlazorWasm/BlazorWasm.csproj", "tests/fixtures/Shared/Shared.csproj"] }
+  - { task_id: T023, status: completed, plan_item: "4.1", files: ["tests/fixtures/BlazorWebAppStatic/BlazorWebAppStatic.csproj", "tests/fixtures/BlazorWebAppServer/BlazorWebAppServer.csproj", "tests/fixtures/BlazorWebAppWasm/BlazorWebAppWasm.csproj", "tests/fixtures/BlazorWebAppAuto/BlazorWebAppAuto.csproj"] }
+  - { task_id: T024, status: completed, plan_item: "4.1", files: ["tests/fixtures/BlazorWebAppMixed/BlazorWebAppMixed.csproj", "tests/fixtures/README.md"] }
+  - { task_id: T025, status: completed, plan_item: "4.1", files: ["tests/AutodocNet.E2E/AutodocNet.E2E.csproj", "tests/AutodocNet.E2E/FixtureTests.cs"] }
+  - { task_id: T026, status: completed, plan_item: "4.2", files: ["tests/AutodocNet.Browser/AutodocNet.Browser.csproj", "tests/AutodocNet.Browser/SiteBrowserTests.cs"] }
+  - { task_id: T027, status: completed, plan_item: "4.2", files: ["tests/AutodocNet.E2E/ServerAcceptanceTests.cs"] }
+  - { task_id: T028, status: completed, plan_item: "5.1", files: ["README.md", "docs/usage.md"] }
+  - { task_id: T029, status: completed, plan_item: "5.1", files: ["docs/blazor-support.md", "docs/releasing.md"] }
+pending_tasks: []
+untracked_changes: []
+validation:
+  passed: true
+  errors: []
+  warnings: []

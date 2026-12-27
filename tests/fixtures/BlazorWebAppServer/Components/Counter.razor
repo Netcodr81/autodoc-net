@@ -1,0 +1,14 @@
+@inject IJSRuntime JS
+
+<ActionButton Text="Increment" OnClick="Increment" />
+<p role="status">@count</p>
+
+@code {
+    private int count;
+
+    private async Task Increment()
+    {
+        count++;
+        await JS.InvokeVoidAsync("fixture.record", $"Count: {count}");
+    }
+}

@@ -1,0 +1,8 @@
+@page "/client"
+@rendermode InteractiveWebAssembly
+@inject FixtureMessage Messages
+
+<PageTitle>WebAssembly client</PageTitle>
+<h1>Client route</h1>
+<p>@Messages.GetMessage()</p>
+<ClientCounter />

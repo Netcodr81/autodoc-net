@@ -1,0 +1,10 @@
+{
+  "title": "Trailhead - Blazor sample",
+  "output": "autodoc",
+  "docs": ["README.md", "docs/**/*.md"],
+  "guides": [
+    { "title": "Start here", "path": "README.md" },
+    { "title": "Architecture", "path": "docs/architecture.md" },
+    { "title": "Component guide", "path": "docs/components.md" }
+  ]
+}

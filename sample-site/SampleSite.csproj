@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>SampleSite</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Shared/**;autodoc/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Shared/SampleSite.Shared.csproj" />
+  </ItemGroup>
+</Project>

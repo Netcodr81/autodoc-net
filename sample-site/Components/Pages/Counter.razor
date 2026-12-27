@@ -1,0 +1,15 @@
+@page "/counter"
+@rendermode InteractiveServer
+
+<PageTitle>Counter</PageTitle>
+<h1>Try an event callback</h1>
+<p>Current count: <strong>@count</strong></p>
+<CounterButton Step="1" OnChange="ChangeCount" />
+<CounterButton Step="5" OnChange="ChangeCount" />
+<p><a href="/catalog">Explore the catalog</a></p>
+
+@code {
+    private int count;
+
+    private void ChangeCount(int amount) => count += amount;
+}

@@ -1,0 +1,31 @@
+batch_id: "B01"
+completed_tasks: [T001, T002, T003, T004, T005, T006, T007, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T022, T023, T024, T025, T026, T027, T028, T029]
+blocked_tasks: []
+protocol_violation: false
+errors: []
+warnings:
+  - severity: LOW
+    message: "The Razor syntax package is pinned to 6.0.0; public syntax nodes and a compatibility-checked internal root accessor are used, with fallback for unknown modern directives."
+  - severity: LOW
+    message: "Fixture applications are source inputs and were not built or run by the generator. The shared fixture alone was separately built during implementation; package/browser E2E tests validate generated output for all fixtures."
+test_results:
+  unit:
+    command: "dotnet test tests/AutodocNet.Tests/AutodocNet.Tests.csproj --no-restore"
+    passed: 14
+    failed: 0
+    skipped: 0
+  e2e:
+    command: "dotnet test tests/AutodocNet.E2E/AutodocNet.E2E.csproj --no-restore"
+    passed: 8
+    failed: 0
+    skipped: 0
+  browser:
+    command: "dotnet test tests/AutodocNet.Browser/AutodocNet.Browser.csproj --no-restore"
+    passed: 8
+    failed: 0
+    skipped: 0
+  release:
+    command: "dotnet test autodoc-net.slnx -c Release --no-restore"
+    passed: 30
+    failed: 0
+    skipped: 0

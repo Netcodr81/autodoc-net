@@ -1,0 +1,8 @@
+@page "/"
+@inject FixtureMessage Messages
+
+<PageTitle>Mixed modes</PageTitle>
+<h1>Mixed modes fixture</h1>
+<p>@Messages.GetMessage()</p>
+<StatusBadge Label="Global mode" Value="Interactive Server" />
+<InheritedCounter />

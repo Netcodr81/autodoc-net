@@ -1,0 +1,15 @@
+<h2>@Title</h2>
+<ActionButton Text="Increment" OnClick="Increment" />
+<p>@count</p>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Counter";
+    [Parameter] public EventCallback<int> OnCountChanged { get; set; }
+    private int count;
+
+    private async Task Increment()
+    {
+        count++;
+        await OnCountChanged.InvokeAsync(count);
+    }
+}

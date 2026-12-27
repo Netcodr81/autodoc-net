@@ -1,0 +1,8 @@
+<p>Separate server boundary with prerendering disabled.</p>
+<ActionButton Text="Server without prerendering" OnClick="Increment" />
+<p>@count</p>
+
+@code {
+    private int count;
+    private void Increment() => count++;
+}

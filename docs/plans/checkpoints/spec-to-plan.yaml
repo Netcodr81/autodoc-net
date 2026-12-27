@@ -1,0 +1,55 @@
+metadata:
+  generated: "2026-12-27"
+  source_spec: "docs/plans/plan.md#requirements"
+  target_plan: "docs/plans/plan.md"
+summary:
+  total_requirements: 13
+  covered_requirements: 13
+  missing_requirements: 0
+  coverage_percentage: 100.0
+requirements:
+  - req_id: REQ-001
+    priority: P1
+    plan_items: ["1.1", "5.1"]
+  - req_id: REQ-002
+    priority: P1
+    plan_items: ["1.2", "2.1"]
+  - req_id: REQ-003
+    priority: P1
+    plan_items: ["1.2", "3.2", "3.3", "4.2"]
+  - req_id: REQ-004
+    priority: P1
+    plan_items: ["2.2", "3.1"]
+  - req_id: REQ-005
+    priority: P1
+    plan_items: ["2.1", "2.2", "3.1"]
+  - req_id: REQ-006
+    priority: P1
+    plan_items: ["3.2", "4.2"]
+  - req_id: REQ-007
+    priority: P1
+    plan_items: ["3.3", "4.2", "5.1"]
+  - req_id: REQ-008
+    priority: P1
+    plan_items: ["2.2", "3.1", "4.1"]
+  - req_id: REQ-009
+    priority: P1
+    plan_items: ["4.1", "4.2"]
+  - req_id: REQ-010
+    priority: P1
+    plan_items: ["1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.2", "5.1"]
+  - req_id: REQ-011
+    priority: P1
+    plan_items: ["1.1", "1.2", "4.2", "5.1"]
+  - req_id: REQ-012
+    priority: P1
+    plan_items: ["1.1", "1.2", "2.1", "2.2", "3.2", "3.3", "4.1"]
+  - req_id: REQ-013
+    priority: P2
+    plan_items: ["5.1"]
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings: []

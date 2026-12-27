@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/AutodocNet.Core/AutodocNet.Core.csproj" />
+  <Project Path="src/AutodocNet.Renderer/AutodocNet.Renderer.csproj" />
+  <Project Path="src/AutodocNet.Cli/AutodocNet.Cli.csproj" />
+  <Project Path="tests/AutodocNet.Tests/AutodocNet.Tests.csproj" />
+  <Project Path="tests/AutodocNet.E2E/AutodocNet.E2E.csproj" />
+  <Project Path="tests/AutodocNet.Browser/AutodocNet.Browser.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+@page "/"
+@using BlazorServer.Services
+@inject GreetingService Greetings
+@inject FixtureMessage Messages
+@inject IJSRuntime JS
+
+<h1>@Greetings.Greet("Server")</h1>
+<p>@Messages.GetMessage()</p>
+<StatusBadge Label="Model" Value="Legacy Server" />
+<Counter Title="Legacy counter" OnCountChanged="CountChanged" />
+<p role="status">@status</p>
+
+@code {
+    private string status = "No clicks yet";
+
+    private async Task CountChanged(int count)
+    {
+        status = $"Count: {count}";
+        await JS.InvokeVoidAsync("fixture.record", status);
+    }
+}
