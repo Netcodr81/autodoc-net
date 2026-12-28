@@ -11,12 +11,24 @@ dotnet tool install --global autodoc-net
 autodoc-net
 ```
 
-From a checkout, build and install the tool locally:
+### Build, pack, and install from source
+
+From the repository root, create a Release NuGet package:
 
 ```bash
 dotnet pack src/AutodocNet.Cli/AutodocNet.Cli.csproj -c Release -o artifacts/packages
-dotnet tool install --global autodoc-net --version 0.1.2 --add-source ./artifacts/packages
 ```
+
+`dotnet pack` builds the tool and writes `autodoc-net.0.1.2.nupkg` to `artifacts/packages`; it does not install it. Install that package as a global .NET tool:
+
+```bash
+dotnet tool install --global autodoc-net --version 0.1.2 --source ./artifacts/packages
+autodoc-net --version
+```
+
+The version must match the `<Version>` in `src/AutodocNet.Cli/AutodocNet.Cli.csproj`. `--source` restricts installation to the local package directory. If the tool is already installed, use `dotnet tool update` with the same options instead of `dotnet tool install`. For release validation and publishing, see [release instructions](docs/releasing.md).
+
+### Run the tool
 
 Run it in a project directory or choose a project explicitly:
 
@@ -35,4 +47,3 @@ See [usage](docs/usage.md), [architecture](docs/architecture.md), [Blazor suppor
 
 To try it immediately, see the [Trailhead sample site](sample-site/README.md).
 
-For running Copilot separately from your local development environment, see the [agent dev container guide](.devcontainer/README.md).
