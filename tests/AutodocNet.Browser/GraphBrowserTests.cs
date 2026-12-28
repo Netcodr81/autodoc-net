@@ -4,6 +4,7 @@ using Xunit;
 
 namespace AutodocNet.Browser;
 
+/// <summary>Checks the generated graph page contract and its local assets.</summary>
 public sealed class GraphBrowserTests
 {
     [Fact]

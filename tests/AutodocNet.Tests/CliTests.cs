@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Exercises CLI exit codes, help output, and opt-in cleanup flags.</summary>
 public sealed class CliTests
 {
     [Fact]

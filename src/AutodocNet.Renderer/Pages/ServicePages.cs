@@ -3,6 +3,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders service registrations, consumers, members, and relationships.</summary>
 internal static class ServicePages
 {
     internal static string Render(SiteContext site, ServiceInfo service)

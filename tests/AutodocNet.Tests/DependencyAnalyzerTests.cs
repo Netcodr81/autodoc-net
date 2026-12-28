@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Exercises source-derived service registrations, consumers, and interop calls.</summary>
 public sealed class DependencyAnalyzerTests
 {
     [Fact]

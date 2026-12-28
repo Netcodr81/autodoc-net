@@ -4,6 +4,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Checks offline site generation, output ownership, cleanup, and guide ordering.</summary>
 public sealed class SiteTests
 {
     [Fact]

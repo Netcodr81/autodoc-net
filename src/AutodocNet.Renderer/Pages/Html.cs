@@ -3,6 +3,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders the shared page layout and reusable HTML fragments.</summary>
 internal static class Html
 {
     internal static string Layout(SiteContext site, string from, string title, string content)

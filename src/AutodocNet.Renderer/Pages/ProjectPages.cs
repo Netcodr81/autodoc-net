@@ -3,6 +3,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders project details and shared JavaScript interop tables.</summary>
 internal static class ProjectPages
 {
     internal static string Render(SiteContext site, ProjectInfo project)

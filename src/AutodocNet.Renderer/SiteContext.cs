@@ -6,6 +6,7 @@ namespace AutodocNet.Renderer;
 
 internal sealed record SiteEntry(string Id, string Name, string Type, string Url, string? Description = null);
 
+/// <summary>Indexes site entities and resolves generated links and source assets.</summary>
 internal sealed class SiteContext
 {
     internal DocumentationModel Model { get; }
@@ -52,6 +53,7 @@ internal sealed class SiteContext
 
     private void Add((string Id, string Name, string Type, string Description, string Key, string Scope, string Folder)[] input)
     {
+        // Scope duplicate names by project, then hash remaining collisions for deterministic URLs.
         var counts = input.GroupBy(x => Slug(x.Key), StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.Count(), StringComparer.OrdinalIgnoreCase);
         foreach (var item in input.OrderBy(x => x.Id, StringComparer.Ordinal))
         {
@@ -131,6 +133,7 @@ internal sealed class SiteContext
         var root = Path.GetFullPath(Model.Root);
         var full = Path.GetFullPath(path, root);
         if (!SiteGenerator.IsWithin(root, full) || !File.Exists(full)) return null;
+        // Reject symlinks anywhere between an asset and the source root.
         var current = full;
         while (!SiteGenerator.SamePath(current, root))
         {

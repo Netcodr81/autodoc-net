@@ -6,8 +6,12 @@ using Markdig.Syntax.Inlines;
 
 namespace AutodocNet.Renderer;
 
+/// <summary>Renders Markdown with raw HTML disabled and unsafe link schemes removed.</summary>
 public static class MarkdownRenderer
 {
+    /// <summary>Renders standalone Markdown as HTML.</summary>
+    /// <param name="markdown">Markdown source.</param>
+    /// <returns>Rendered HTML with links checked for supported schemes.</returns>
     public static string Render(string markdown) => Render(markdown, null, null);
 
     internal static string Render(string markdown, SiteContext? site, Guide? guide)
@@ -62,6 +66,7 @@ public static class MarkdownRenderer
             Warn(site, guide, value, "Unsupported or unsafe link scheme");
             return null;
         }
+        // Check the decoded form too: an encoded scheme or path must not bypass validation.
         var decoded = Uri.UnescapeDataString(input);
         if (decoded.Any(char.IsControl) || decoded.StartsWith("//", StringComparison.Ordinal) || decoded.StartsWith('\\'))
         {

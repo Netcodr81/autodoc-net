@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.E2E;
 
+/// <summary>Runs the installed tool against representative Blazor hosting models.</summary>
 public sealed class FixtureTests
 {
     [Fact]
@@ -71,6 +72,7 @@ public sealed class FixtureTests
         start.Environment["MSBUILDDISABLENODEREUSE"] = "1";
         start.Environment["DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER"] = "1";
         using var process = Process.Start(start)!;
+        // Drain both redirected streams concurrently to avoid blocking a verbose child process.
         var stdout = process.StandardOutput.ReadToEndAsync();
         var stderr = process.StandardError.ReadToEndAsync();
         if (!process.WaitForExit(60000))
@@ -83,6 +85,7 @@ public sealed class FixtureTests
     }
 }
 
+/// <summary>Packs and installs the tool once per test process from an isolated local feed.</summary>
 internal static class PackedTool
 {
     private static readonly Lazy<string> Tool = new(() =>

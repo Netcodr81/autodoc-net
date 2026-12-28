@@ -4,6 +4,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Builds graph data and an accessible text alternative for each graph view.</summary>
 internal static class GraphPages
 {
     internal static readonly string[] Kinds = ["architecture", "components", "routes", "dependencies"];
@@ -72,6 +73,7 @@ internal static class GraphPages
         if (kind is "routes")
             foreach (var component in site.Model.Components.Where(x => x.Routes.Count > 0 || x.Navigation.Count > 0))
                 Node(component.Id);
+        // Each graph selects relevant relationship kinds while retaining unresolved endpoints as external nodes.
         foreach (var item in site.Model.Relationships.OrderBy(x => x.From, StringComparer.Ordinal).ThenBy(x => x.To, StringComparer.Ordinal).ThenBy(x => x.Kind, StringComparer.Ordinal))
         {
             var edgeKind = item.Kind.ToLowerInvariant();

@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Exercises solution-bounded project discovery and source-file ownership.</summary>
 public sealed class ProjectDiscoveryTests
 {
     [Fact]
@@ -47,6 +48,7 @@ public sealed class ProjectDiscoveryTests
     }
 }
 
+/// <summary>Creates an isolated temporary source tree and removes it after a test.</summary>
 internal sealed class TempProject : IDisposable
 {
     public string Root { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "autodoc-test-" + Guid.NewGuid().ToString("N"));

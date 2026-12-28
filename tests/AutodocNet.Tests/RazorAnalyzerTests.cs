@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Exercises Razor directives, component members, and code-block parsing.</summary>
 public sealed class RazorAnalyzerTests
 {
     [Fact]

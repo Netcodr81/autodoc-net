@@ -2,8 +2,13 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Cli;
 
+/// <summary>Parses the command-line options supported by autodoc-net.</summary>
 public static class Options
 {
+    /// <summary>Parses option names and values into analysis options.</summary>
+    /// <param name="args">Command-line arguments.</param>
+    /// <returns>The parsed options; repeatable guide globs retain their input order.</returns>
+    /// <exception cref="AutodocException">An option is unknown or missing a value.</exception>
     public static AnalysisOptions Parse(string[] args)
     {
         var result = new AnalysisOptions();
@@ -34,6 +39,7 @@ public static class Options
         return result;
     }
 
+    /// <summary>Help text printed by the command-line application.</summary>
     public const string Help = """
 autodoc-net - offline static documentation for Blazor
 

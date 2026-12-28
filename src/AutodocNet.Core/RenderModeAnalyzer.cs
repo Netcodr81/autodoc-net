@@ -1,7 +1,11 @@
 namespace AutodocNet.Core;
 
+/// <summary>Infers hosting models and component render modes from project source.</summary>
 public static class RenderModeAnalyzer
 {
+    /// <summary>Updates the project's hosting model and its components' effective modes and evidence.</summary>
+    /// <param name="project">Project whose source and hosting model are inspected.</param>
+    /// <param name="model">Model containing the project's components and references.</param>
     public static void Analyze(ProjectInfo project, DocumentationModel model)
     {
         var text = string.Join("\n", project.Sources.Where(p => p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)).Select(File.ReadAllText));
@@ -31,6 +35,7 @@ public static class RenderModeAnalyzer
             }
             else { component.EffectiveRenderMode = "Unknown"; component.ModeEvidence = "Hosting model not determined from source"; }
         }
+        // Apply App and Routes defaults, then explicit instance boundaries and parent evidence.
         if (project.HostingModel == "Blazor Web App")
         {
             var app = model.Components.FirstOrDefault(c => c.Project == project.Id && c.Name.Equals("App", StringComparison.OrdinalIgnoreCase));

@@ -8,10 +8,17 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AutodocNet.Core;
 
+/// <summary>Extracts component metadata from Razor source using syntax and source-text heuristics.</summary>
 public static class RazorAnalyzer
 {
+    // Razor's syntax root is nonpublic in the referenced API; fall back to text scanning if unavailable.
     private static readonly PropertyInfo? Root = typeof(RazorSyntaxTree).GetProperty("Root", BindingFlags.NonPublic | BindingFlags.Instance);
 
+    /// <summary>Analyzes one Razor file as a component without compiling the project.</summary>
+    /// <param name="path">Source file path.</param>
+    /// <param name="text">Razor source text.</param>
+    /// <param name="project">Containing project.</param>
+    /// <returns>A component populated with source-derived metadata.</returns>
     public static ComponentInfo Analyze(string path, string text, ProjectInfo project)
     {
         var name = Path.GetFileNameWithoutExtension(path);
@@ -83,6 +90,7 @@ public static class RazorAnalyzer
             var target = match.Groups[1].Value;
             if (target.StartsWith('/') || target.StartsWith('#') || !target.Contains(':')) AddUnique(component.Navigation, target);
         }
+        // Wrap each Razor code block as a C# class so the C# member extractor can reuse Roslyn.
         foreach (var match in Regex.Matches(text, @"@code\s*\{").Cast<Match>())
         {
             var start = match.Index + match.Length;
@@ -101,6 +109,7 @@ public static class RazorAnalyzer
         return component;
     }
 
+    // Count braces only outside strings and comments so embedded braces do not end a Razor code block.
     private static int CodeEnd(string text, int start)
     {
         var depth = 1;
@@ -153,6 +162,9 @@ public static class RazorAnalyzer
         return false;
     }
 
+    /// <summary>Normalizes common Blazor render-mode expressions to display names.</summary>
+    /// <param name="value">Directive, attribute, or instance render-mode expression.</param>
+    /// <returns>A recognized display name or the cleaned, unrecognized value.</returns>
     public static string NormalizeMode(string value)
     {
         var raw = value.Trim();
@@ -167,12 +179,19 @@ public static class RazorAnalyzer
         return cleaned.Length == 0 ? "" : cleaned;
     }
 
+    /// <summary>Infers a namespace from the project name and relative component path.</summary>
+    /// <param name="project">Containing project.</param>
+    /// <param name="relative">Forward-slash-separated path relative to the project.</param>
+    /// <returns>The inferred namespace.</returns>
     public static string NamespaceFromPath(ProjectInfo project, string relative)
     {
         var parts = relative.Split('/', StringSplitOptions.RemoveEmptyEntries).SkipLast(1).Where(p => p is not "Pages" and not "Components" and not "wwwroot");
         return string.Join('.', new[] { project.Name }.Concat(parts).Select(p => Regex.Replace(p, "[^A-Za-z0-9_]", "_")));
     }
 
+    /// <summary>Adds a nonblank value unless a case-insensitive match already exists.</summary>
+    /// <param name="values">Collection to update.</param>
+    /// <param name="value">Value to add.</param>
     public static void AddUnique(List<string> values, string value)
     {
         if (!string.IsNullOrWhiteSpace(value) && !values.Contains(value, StringComparer.OrdinalIgnoreCase)) values.Add(value);

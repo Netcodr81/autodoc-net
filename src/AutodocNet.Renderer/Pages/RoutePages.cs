@@ -3,6 +3,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders a route's target, parameters, navigation, and relationships.</summary>
 internal static class RoutePages
 {
     internal static string Render(SiteContext site, RouteInfo route)

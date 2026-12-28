@@ -2,10 +2,14 @@ using System.Text.RegularExpressions;
 
 namespace AutodocNet.Core;
 
+/// <summary>Creates route entries and resolves source-derived component and navigation relationships.</summary>
 public static class RouteAnalyzer
 {
+    /// <summary>Adds routes, relationship edges, and unresolved-reference diagnostics to the model.</summary>
+    /// <param name="model">Model containing analyzed components.</param>
     public static void Analyze(DocumentationModel model)
     {
+        // Populate every route before resolving navigation, including links to later components.
         foreach (var component in model.Components)
         {
             foreach (var route in component.Routes)

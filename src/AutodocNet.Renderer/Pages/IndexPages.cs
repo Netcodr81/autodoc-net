@@ -4,6 +4,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders overview, listing, guide, diagnostic, interop, and search content.</summary>
 internal static class IndexPages
 {
     internal static string Overview(SiteContext site)

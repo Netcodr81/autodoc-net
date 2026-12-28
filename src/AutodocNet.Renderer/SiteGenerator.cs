@@ -6,8 +6,14 @@ using AutodocNet.Renderer.Pages;
 
 namespace AutodocNet.Renderer;
 
+/// <summary>Writes an offline static documentation site from an analyzed model.</summary>
 public static class SiteGenerator
 {
+    /// <summary>Generates the site, preserving unowned files unless cleaning is explicitly requested.</summary>
+    /// <param name="model">Analyzed documentation model.</param>
+    /// <param name="output">Destination directory.</param>
+    /// <param name="clean">Whether to delete all existing contents of the destination before writing.</param>
+    /// <exception cref="AutodocException">The output path is unsafe or conflicts with an unowned file.</exception>
     public static void Generate(DocumentationModel model, string output, bool clean = false)
     {
         ArgumentNullException.ThrowIfNull(model);
@@ -77,6 +83,7 @@ public static class SiteGenerator
         var manifestJson = JsonSerializer.Serialize(new { version = 1, files = owned.Order(StringComparer.Ordinal).ToArray() }, new JsonSerializerOptions { WriteIndented = true }) + "\n";
         Add(".autodoc-manifest.json", manifestJson);
         Add("manifest.json", manifestJson);
+        // Without cleaning, validate all planned writes before writing, using the previous manifest as ownership evidence.
         if (!clean)
             foreach (var file in files.Keys.Order(StringComparer.Ordinal))
             {
@@ -148,6 +155,7 @@ public static class SiteGenerator
         return memory.ToArray();
     }
 
+    // Validate every path component as well as containment so existing symlinks cannot redirect a write.
     private static string SafeTarget(string root, string path)
     {
         if (path.Length == 0 || path.Contains('\\') || path.StartsWith('/') || path.Split('/').Any(x => x is "" or "." or ".." || x.Contains(':')))

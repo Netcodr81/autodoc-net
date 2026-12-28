@@ -6,6 +6,7 @@ using Xunit;
 
 namespace AutodocNet.Browser;
 
+/// <summary>Exercises generated sites in a browser while blocking nonlocal network requests.</summary>
 public sealed class SiteBrowserTests
 {
     [Theory]
@@ -67,6 +68,7 @@ public sealed class SiteBrowserTests
     }
 }
 
+/// <summary>Serves a generated site over loopback for browser tests.</summary>
 internal sealed class StaticServer : IDisposable
 {
     private readonly HttpListener listener = new();
@@ -76,6 +78,7 @@ internal sealed class StaticServer : IDisposable
 
     public StaticServer(string root)
     {
+        // Ask the OS for an available loopback port before registering the HTTP listener.
         var tcp = new TcpListener(IPAddress.Loopback, 0);
         tcp.Start();
         var port = ((IPEndPoint)tcp.LocalEndpoint).Port;

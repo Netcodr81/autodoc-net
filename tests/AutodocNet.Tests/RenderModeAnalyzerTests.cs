@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Checks hosting-model detection, render-mode propagation, and route resolution.</summary>
 public sealed class RenderModeAnalyzerTests
 {
     [Theory]

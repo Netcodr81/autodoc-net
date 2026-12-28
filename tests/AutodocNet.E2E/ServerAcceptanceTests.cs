@@ -2,6 +2,7 @@ using Xunit;
 
 namespace AutodocNet.E2E;
 
+/// <summary>Checks the documented surfaces produced for the legacy Blazor Server fixture.</summary>
 public sealed class ServerAcceptanceTests
 {
     [Fact]

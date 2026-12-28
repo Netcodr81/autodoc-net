@@ -3,6 +3,7 @@ using Xunit;
 
 namespace AutodocNet.Tests;
 
+/// <summary>Checks relationship typing, direction, inference, and deduplication.</summary>
 public sealed class GraphTests
 {
     [Fact]

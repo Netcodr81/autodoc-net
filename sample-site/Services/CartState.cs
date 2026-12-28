@@ -11,5 +11,6 @@ public sealed class CartState
     public int Count => products.Count;
 
     /// <summary>Adds a product to the cart.</summary>
+    /// <param name="product">Product to add; repeated selections are retained.</param>
     public void Add(Product product) => products.Add(product);
 }

@@ -31,6 +31,8 @@ The output is a static site. Open `autodoc/index.html` or serve the directory wi
 
 The site includes components and public C# members, Razor parameters/callbacks, layouts and usages, DI services/registrations/injections, routes/navigation, JavaScript interop, project references, searchable Markdown guides, and interactive architecture, dependency, component and routing graphs. Theming, coverage reports, live preview, API hosting, and compiled-application-DLL generation are not part of v1.
 
-See [usage](docs/usage.md), [Blazor support](docs/blazor-support.md), and [release instructions](docs/releasing.md).
+See [usage](docs/usage.md), [architecture](docs/architecture.md), [Blazor support](docs/blazor-support.md), and [release instructions](docs/releasing.md).
 
 To try it immediately, see the [Trailhead sample site](sample-site/README.md).
+
+For running Copilot separately from your local development environment, see the [agent dev container guide](.devcontainer/README.md).

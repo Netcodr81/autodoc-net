@@ -4,8 +4,15 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AutodocNet.Core;
 
+/// <summary>Collects source-level evidence of dependency injection, navigation, and JavaScript interop.</summary>
 public static class DependencyAnalyzer
 {
+    /// <summary>Updates the model with dependency and interop evidence from a source file.</summary>
+    /// <param name="file">Path to the source file.</param>
+    /// <param name="text">Source text, also inspected directly for Razor interop calls.</param>
+    /// <param name="project">Project containing the file.</param>
+    /// <param name="model">Model to update.</param>
+    /// <param name="root">C# syntax root, or an empty root when analyzing Razor text.</param>
     public static void Analyze(string file, string text, ProjectInfo project, DocumentationModel model, SyntaxNode root)
     {
         var owner = model.Components.FirstOrDefault(c => c.Project == project.Id && (Path.GetFileNameWithoutExtension(c.Source.File) == Path.GetFileNameWithoutExtension(file) || c.Name == Path.GetFileNameWithoutExtension(file).Split('.')[0]));
@@ -61,6 +68,7 @@ public static class DependencyAnalyzer
             var service = Ensure(model, project, type, file, declaration.GetLocation().GetLineSpan().StartLinePosition.Line + 1);
             if (owner is not null) { RazorAnalyzer.AddUnique(owner.Injects, type); RazorAnalyzer.AddUnique(service.Consumers, owner.Name); GraphBuilder.Edge(model, owner.Id, service.Id, "injection", "Inject property"); }
         }
+        // Constructor parameters are recorded as dependency evidence without semantic DI resolution.
         foreach (var constructor in root.DescendantNodes().OfType<ConstructorDeclarationSyntax>())
         {
             var consumer = constructor.Parent is TypeDeclarationSyntax type ? type.Identifier.ValueText : Path.GetFileNameWithoutExtension(file);
@@ -81,6 +89,13 @@ public static class DependencyAnalyzer
             }
     }
 
+    /// <summary>Finds or creates a service entry for a source-derived type name.</summary>
+    /// <param name="model">Model containing service entries.</param>
+    /// <param name="project">Project associated with a new entry.</param>
+    /// <param name="name">Type name, optionally qualified or generic.</param>
+    /// <param name="file">Source file for a new entry.</param>
+    /// <param name="line">One-based source line for a new entry.</param>
+    /// <returns>The existing or newly created service entry.</returns>
     public static ServiceInfo Ensure(DocumentationModel model, ProjectInfo project, string name, string file, int line)
     {
         var shortName = name.Split('.').Last().Split('<')[0];

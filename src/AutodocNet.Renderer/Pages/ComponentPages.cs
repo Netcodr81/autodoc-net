@@ -3,6 +3,7 @@ using AutodocNet.Core;
 
 namespace AutodocNet.Renderer.Pages;
 
+/// <summary>Renders component metadata, members, dependencies, and relationships.</summary>
 internal static class ComponentPages
 {
     internal static string Render(SiteContext site, ComponentInfo component)

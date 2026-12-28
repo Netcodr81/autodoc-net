@@ -6,8 +6,12 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace AutodocNet.Core;
 
+/// <summary>Extracts component, service, and dependency information from C# syntax.</summary>
 public static class CSharpAnalyzer
 {
+    /// <summary>Analyzes the project's C# files and adds or enriches entities in the model.</summary>
+    /// <param name="project">Project whose C# sources are inspected.</param>
+    /// <param name="model">Model to update with the extracted information.</param>
     public static void Analyze(ProjectInfo project, DocumentationModel model)
     {
         foreach (var file in project.Sources.Where(p => p.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)))
@@ -62,12 +66,21 @@ public static class CSharpAnalyzer
         }
     }
 
+    /// <summary>Applies a type's XML summary to a component when a summary is present.</summary>
+    /// <param name="component">Component to update.</param>
+    /// <param name="type">C# type declaration containing the documentation.</param>
     public static void ReadSummary(ComponentInfo component, TypeDeclarationSyntax type)
     {
         var summary = XmlSummary(type);
         if (summary.Length > 0) component.Summary = summary;
     }
 
+    /// <summary>Extracts supported members from a type, merging members with matching names.</summary>
+    /// <param name="target">Member collection to update.</param>
+    /// <param name="type">Type declaration to inspect.</param>
+    /// <param name="file">Source file recorded for each member.</param>
+    /// <param name="lineOffset">Line offset for code extracted from a Razor block.</param>
+    /// <param name="columnOffset">Column offset of the extracted block; currently not applied to locations.</param>
     public static void ReadMembers(List<MemberInfo> target, TypeDeclarationSyntax type, string file, int lineOffset = 0, int columnOffset = 0)
     {
         foreach (var member in type.Members)
@@ -87,6 +100,7 @@ public static class CSharpAnalyzer
             var parameter = attributes.Any(a => a.Contains("Parameter") && !a.Contains("Cascading"));
             var cascading = attributes.Any(a => a.Contains("Cascading"));
             var callback = valueType.StartsWith("EventCallback", StringComparison.Ordinal) || valueType.StartsWith("Action", StringComparison.Ordinal) || valueType.StartsWith("Func", StringComparison.Ordinal);
+            // Razor code is parsed inside a synthetic class, so map its lines back to the original file.
             var position = member.GetLocation().GetLineSpan().StartLinePosition;
             var source = SourceLocations.At(file, lineOffset + position.Line + (position.Line == 0 ? 1 : 0));
             if (lineOffset > 0 && position.Line == 0) source.Line = lineOffset;

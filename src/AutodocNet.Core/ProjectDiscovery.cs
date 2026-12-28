@@ -3,10 +3,17 @@ using System.Xml.Linq;
 
 namespace AutodocNet.Core;
 
+/// <summary>Discovers a selected project, its source files, and eligible project references without invoking MSBuild.</summary>
 public static class ProjectDiscovery
 {
+    /// <summary>Compares paths case-insensitively on Windows and case-sensitively on other platforms.</summary>
     public static readonly StringComparer Paths = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
 
+    /// <summary>Selects a project and populates the model with its reachable project references.</summary>
+    /// <param name="options">Project, solution, and working-directory selection.</param>
+    /// <param name="model">Model receiving projects, the source root, and diagnostics.</param>
+    /// <returns>The selected project and the solution or project root directory.</returns>
+    /// <exception cref="AutodocException">A selection is ambiguous, missing, or invalid.</exception>
     public static (ProjectInfo Selected, string Root) Discover(AnalysisOptions options, DocumentationModel model)
     {
         var current = options.WorkingDirectory ?? Directory.GetCurrentDirectory();
@@ -34,6 +41,7 @@ public static class ProjectDiscovery
             else if (projects.Count == 0) throw new AutodocException("No project was found. Specify --project.", 3);
             else throw new AutodocException($"Multiple projects found ({string.Join(", ", projects.Select(Path.GetFileName))}); select one with --project.", 2);
         }
+        // A selected solution bounds traversal; references outside it remain external.
         var solutionProjects = solution is null ? null : ReadSolution(solution).ToHashSet(Paths);
         if (solutionProjects is not null && !solutionProjects.Contains(selected))
             throw new AutodocException("Selected project is not part of the specified solution.", 2);
@@ -105,6 +113,7 @@ public static class ProjectDiscovery
             foreach (var include in explicitIncludes)
                 foreach (var match in Expand(dir, include))
                     if (IsSource(match)) project.Sources.Add(match);
+        // Approximate SDK default items without evaluating MSBuild; nested projects are excluded.
         if (sdk.StartsWith("Microsoft.NET.Sdk", StringComparison.OrdinalIgnoreCase))
             foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Where(IsSource))
                 if (!IsIgnored(file, dir) && !project.Sources.Contains(file, Paths)) project.Sources.Add(file);
@@ -116,6 +125,10 @@ public static class ProjectDiscovery
         return project;
     }
 
+    /// <summary>Reads distinct C# project paths from a solution or XML solution file.</summary>
+    /// <param name="path">Path to a .sln or .slnx file.</param>
+    /// <returns>Normalized project paths sorted case-insensitively.</returns>
+    /// <exception cref="AutodocException">The solution extension or XML content is invalid.</exception>
     public static List<string> ReadSolution(string path)
     {
         if (Path.GetExtension(path).Equals(".slnx", StringComparison.OrdinalIgnoreCase))
@@ -133,6 +146,10 @@ public static class ProjectDiscovery
     }
 
     private static string Normalize(string solution, string value) => Path.GetFullPath(value.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar), Path.GetDirectoryName(solution)!);
+    /// <summary>Returns a relative path with forward slashes for model and glob comparisons.</summary>
+    /// <param name="root">Base directory.</param>
+    /// <param name="path">Path to relativize.</param>
+    /// <returns>The normalized relative path.</returns>
     public static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
     private static List<string> FindProjects(string current) => Directory.EnumerateFiles(current, "*.csproj", SearchOption.TopDirectoryOnly).Order(StringComparer.OrdinalIgnoreCase).ToList();
     private static List<string> FindSolutions(string current)
@@ -169,8 +186,13 @@ public static class ProjectDiscovery
     }
 }
 
+/// <summary>Matches the subset of glob syntax used for source and guide discovery.</summary>
 public static class Glob
 {
+    /// <summary>Matches a path case-insensitively using <c>*</c>, <c>**/</c>, and <c>?</c> wildcards.</summary>
+    /// <param name="pattern">Glob pattern with either directory separator.</param>
+    /// <param name="path">Path to match.</param>
+    /// <returns><see langword="true"/> when the whole path matches the pattern.</returns>
     public static bool Match(string pattern, string path)
     {
         var expression = "^" + Regex.Escape(pattern.Replace('\\', '/').TrimStart('/'))

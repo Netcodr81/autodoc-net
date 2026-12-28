@@ -3,10 +3,20 @@ using AutodocNet.Renderer;
 
 namespace AutodocNet.Cli;
 
+/// <summary>Coordinates command-line parsing, source analysis, and site generation.</summary>
 public static class Program
 {
+    /// <summary>Runs the command using the current directory and console streams.</summary>
+    /// <param name="args">Command-line arguments.</param>
+    /// <returns>The process exit code.</returns>
     public static int Main(string[] args) => Run(args, Directory.GetCurrentDirectory(), Console.Out, Console.Error);
 
+    /// <summary>Runs the command with explicit working directory and output streams.</summary>
+    /// <param name="args">Command-line arguments.</param>
+    /// <param name="current">Working directory for relative command-line paths.</param>
+    /// <param name="output">Writer for help, version, and success output.</param>
+    /// <param name="error">Writer for diagnostics and errors.</param>
+    /// <returns>Zero on success, or a nonzero exit code for a handled failure.</returns>
     public static int Run(string[] args, string current, TextWriter output, TextWriter error)
     {
         try
@@ -16,6 +26,7 @@ public static class Program
             var options = Options.Parse(args);
             options.WorkingDirectory = current;
             var config = Configuration.Load(options.Config, current);
+            // Explicit config paths resolve guides and default output relative to the config file.
             var configRoot = options.Config is null ? current : Path.GetDirectoryName(Path.GetFullPath(options.Config, current))!;
             if (options.Config is not null)
                 foreach (var guide in config.Guides)
